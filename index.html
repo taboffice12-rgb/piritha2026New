@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Piritha 2026 — 2026 වසර අවසාන සෙත් පිරිත් සජ්ඣායනය</title>
+  <style>
+    :root {
+      --maroon: #4A1922;
+      --maroon-dark: #321016;
+      --maroon-soft: #6B2632;
+      --saffron: #D97706;
+      --saffron-light: #F59E0B;
+      --gold: #C88A1E;
+      --gold-bg: #FFF6E0;
+      --cream: #FBF7EE;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #5C534E;
+      --border: #E7DCC6;
+      --green: #166534;
+      --green-bg: #E7F6EC;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --red: #B42318;
+      --red-bg: #FEE4E2;
+      --shadow: 0 3px 14px rgba(50, 16, 22, 0.07);
+      --shadow-live: 0 0 0 3px rgba(245, 158, 11, 0.35), 0 8px 24px rgba(217, 119, 6, 0.18);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 65%, #63222E 100%);
+      color: #FFFDF8;
+      border-bottom: 3px solid var(--saffron-light);
+      box-shadow: 0 4px 16px rgba(50, 16, 22, 0.28);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FBBF24, var(--saffron));
+      color: var(--maroon-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 11px;
+      color: #FDE68A;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .clock-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(251,191,36,0.45);
+      color: #FFFDF8;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 8px #4ADE80;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    .mode-btn {
+      border: 1px solid #FBBF24;
+      background: rgba(251,191,36,0.18);
+      color: #FEF3C7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.master {
+      background: linear-gradient(135deg, #FBBF24, var(--saffron));
+      color: var(--maroon-dark);
+      border-color: #FBBF24;
+    }
+
+    /* Coordinator Simulator Bar */
+    .sim-bar {
+      background: rgba(0, 0, 0, 0.22);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 7px 14px;
+    }
+
+    .sim-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #FDE68A;
+    }
+
+    .sim-select {
+      background: rgba(255,255,255,0.14);
+      color: #FFF;
+      border: 1px solid rgba(251,191,36,0.5);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: var(--font);
+      font-size: 12px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    .sim-select option {
+      background: var(--maroon-dark);
+      color: #FFF;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      max-width: 860px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: #EFE6D2;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--maroon);
+      box-shadow: 0 2px 8px rgba(50,16,22,0.1);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 14px 96px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn:hover { background: #F7F0E0; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-soft));
+      color: #FFF;
+      border-color: var(--maroon);
+    }
+
+    .btn-saffron {
+      background: linear-gradient(135deg, #FBBF24, var(--saffron));
+      color: var(--maroon-dark);
+      border-color: var(--saffron);
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: #FCA5A5;
+    }
+
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
+
+    /* Vertical List View ONLY */
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Agenda Session Card (List Row) */
+    .session-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .session-card.live {
+      border-color: var(--saffron-light);
+      box-shadow: var(--shadow-live);
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 100%);
+    }
+
+    .session-card.live::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--maroon), var(--saffron-light), var(--maroon));
+    }
+
+    .session-card.done {
+      opacity: 0.72;
+      background: #F9F6EE;
+    }
+
+    .session-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .time-slot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-bg);
+      border: 1px solid #F3D17A;
+      color: var(--maroon-dark);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    .session-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--maroon);
+    }
+
+    .session-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-live {
+      background: var(--maroon);
+      color: #FDE68A;
+      animation: glow 1.8s infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0); }
+    }
+
+    .badge-upcoming { background: #EEF2FF; color: #3730A3; }
+    .badge-done { background: var(--green-bg); color: var(--green); }
+    .badge-warn { background: var(--amber-bg); color: var(--amber); }
+
+    .progress-track {
+      margin-top: 10px;
+      background: #EFE6D2;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--maroon), var(--saffron-light));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    /* Strict Vertical Duty List inside Agenda */
+    .duty-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .duty-row {
+      background: #FAF6EC;
+      border: 1px solid #ECE2CC;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .duty-main { flex: 1; min-width: 200px; }
+    .duty-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .duty-owner { font-size: 12px; color: var(--maroon); font-weight: 600; margin-top: 2px; }
+
+    /* Production Team Vertical Box */
+    .prod-box {
+      margin-top: 10px;
+      background: #F4EFE3;
+      border: 1px solid #E5DAC2;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    .prod-box-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--maroon);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 5px;
+    }
+
+    .prod-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .prod-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      padding-top: 4px;
+      border-top: 1px dashed #DFD4BC;
+    }
+
+    .prod-row:first-child { border-top: none; padding-top: 0; }
+
+    /* Direct Call / WhatsApp Buttons */
+    .contact-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .btn-call {
+      background: #E6F4EA;
+      color: #137333;
+      border: 1px solid #A8DAB5;
+    }
+
+    .btn-wa {
+      background: #DCF8C6;
+      color: #075E54;
+      border: 1px solid #A3E4A1;
+    }
+
+    /* Checklist Filter Pills */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--maroon);
+      color: #FFF;
+      border-color: var(--maroon);
+    }
+
+    /* Backup Bar & Summary Row */
+    .backup-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Segment Header in Checklist */
+    .seg-header {
+      margin: 18px 0 8px;
+      padding: 8px 12px;
+      background: var(--maroon);
+      color: #FFFDF8;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-left: 4px solid var(--saffron-light);
+    }
+
+    .seg-header h3 { margin: 0; font-size: 14.5px; }
+
+    /* Checklist Task Row (Time Slot First, Vertical) */
+    .task-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(50,16,22,0.04);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .task-row.checked {
+      background: #F4FBF6;
+      border-color: #B7E1C7;
+    }
+
+    .task-row.started {
+      background: #FFFBF0;
+      border-color: #F6D58E;
+    }
+
+    .task-row.checked .task-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 8px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FAF6EC;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-pill.is-started {
+      background: var(--amber-bg);
+      border-color: #F5C663;
+      color: var(--amber);
+    }
+
+    .check-pill.is-done {
+      background: var(--green-bg);
+      border-color: #86EFAC;
+      color: var(--green);
+    }
+
+    .check-pill input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .check-pill.is-started input[type="checkbox"] { accent-color: var(--saffron); }
+    .check-pill.is-done input[type="checkbox"] { accent-color: var(--green); }
+
+    .badge-pending {
+      background: #F3F4F6;
+      color: #4B5563;
+    }
+
+    /* Unified Chronological View Toggle & Status Filters */
+    .view-toggle-bar {
+      display: flex;
+      gap: 6px;
+      background: #EFE6D2;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .view-toggle-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .view-toggle-btn.active {
+      background: var(--maroon);
+      color: #FFFDF8;
+      box-shadow: 0 2px 6px rgba(50,16,22,0.16);
+    }
+
+    .status-filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .status-chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-chip.active {
+      background: var(--saffron);
+      color: var(--maroon-dark);
+      border-color: var(--saffron);
+    }
+
+    /* Distinct Color-Coded Session Badges */
+    .sess-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .sess-seg1 { background: #FDE8E8; color: #9B1C1C; border: 1px solid #F8B4B4; }
+    .sess-seg2 { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .sess-seg3 { background: #E0E7FF; color: #3730A3; border: 1px solid #A5B4FC; }
+    .sess-seg4 { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+
+    /* Time-Window Group Header */
+    .time-window-header {
+      margin: 18px 0 8px;
+      padding: 9px 13px;
+      background: linear-gradient(135deg, #3A131A 0%, #58202B 100%);
+      color: #FFFDF8;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-left: 4px solid var(--saffron-light);
+    }
+
+    .time-window-header h3 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .task-top-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .task-check {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-body { flex: 1; min-width: 0; }
+
+    .task-time-chip {
+      display: inline-block;
+      background: var(--gold-bg);
+      color: #7A4B00;
+      border: 1px solid #F2D37D;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 5px;
+      color: var(--text);
+    }
+
+    .person-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #FAF6EC;
+      border: 1px solid #ECE2CC;
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .person-line.missing {
+      background: var(--amber-bg);
+      border-color: #FCD34D;
+      color: var(--amber);
+    }
+
+    /* Contacts List View */
+    .contact-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .contact-row.missing {
+      background: #FFFDF5;
+      border-color: #F5C663;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 360px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: var(--font);
+      font-size: 13px;
+      background: var(--card);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 12, 16, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      border: 2px solid var(--saffron-light);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    }
+
+    .modal h2 { margin: 0 0 10px; font-size: 17px; color: var(--maroon); }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .form-control {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 13.5px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--maroon-dark);
+      color: #FFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 200;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">☸</div>
+        <div class="brand-text">
+          <h1>2026 වසර අවසාන සෙත් පිරිත් සජ්ඣායනය</h1>
+          <p>2026-12-31 → 2027-01-01 • Shraddha Media &amp; Kaduwela Asapuwa</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="clock-pill">
+          <span class="live-dot"></span>
+          <span id="liveClockText">--</span>
+        </div>
+        <button class="mode-btn" id="modeToggleBtn" onclick="openAuthModal()">🔒 Viewer Mode</button>
+      </div>
+    </div>
+
+    <!-- Coordinator Only Live Time / Test Time Simulator Bar -->
+    <div class="sim-bar hidden" id="simBar">
+      <div class="sim-inner">
+        <span>⏱ Test Time Simulator (2026-12-31 → 2027-01-01):</span>
+        <select class="sim-select" id="simTimeSelect" onchange="onSimTimeChange(this.value)">
+          <option value="live">Real Live Clock (සජීවී වේලාව)</option>
+          <option value="2026-12-31T15:30:00">2026-12-31 • 3:30 PM (Prep)</option>
+          <option value="2026-12-31T16:15:00">2026-12-31 • 4:15 PM (මහා සෑ වන්දනාව LIVE)</option>
+          <option value="2026-12-31T17:45:00">2026-12-31 • 5:45 PM (Between Sessions)</option>
+          <option value="2026-12-31T18:15:00">2026-12-31 • 6:15 PM (ධර්ම දේශනාව LIVE)</option>
+          <option value="2026-12-31T20:50:00">2026-12-31 • 8:50 PM (Piritha Start Prep)</option>
+          <option value="2027-01-01T00:30:00">2027-01-01 • 12:30 AM (සෙත් පිරිත් LIVE)</option>
+          <option value="2027-01-01T04:50:00">2027-01-01 • 4:50 AM (Kiripidu Prep)</option>
+          <option value="2027-01-01T05:15:00">2027-01-01 • 5:15 AM (කිරිපිඬු පූජාව LIVE)</option>
+          <option value="2027-01-01T06:00:00">2027-01-01 • 6:00 AM (පිරිත් නූල් &amp; දන්සල LIVE)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-wrap">
+    <nav class="nav-tabs">
+      <button class="tab-btn active" id="tabAgenda" onclick="switchTab('agenda')">📅 Live Agenda (වැඩසටහන්)</button>
+      <button class="tab-btn hidden" id="tabChecklists" onclick="switchTab('checklists')">✅ Checklists (පරීක්ෂාව)</button>
+      <button class="tab-btn hidden" id="tabContacts" onclick="switchTab('contacts')">📞 Contacts (නාමාවලිය)</button>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- TAB 1: PUBLIC AGENDA (READ-ONLY FOR VIEWERS, EDITABLE FOR MASTER) -->
+    <section id="viewAgenda">
+      <div class="toolbar">
+        <div>
+          <strong style="color:var(--maroon); font-size:15px;">Live Event Schedule • වැඩසටහන් පෙළගැස්ම</strong>
+          <div style="font-size:12px; color:var(--muted);" id="agendaHint">Read-only public view — shows duties &amp; responsible persons.</div>
+        </div>
+        <div id="agendaMasterBtns" class="hidden" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-saffron btn-sm" onclick="copyShareLink()">🔗 Share Public Link</button>
+          <button class="btn btn-primary btn-sm" onclick="openSessionModal()">+ Add Session</button>
+        </div>
+      </div>
+
+      <div class="list-stack" id="agendaList"></div>
+    </section>
+
+    <!-- TAB 2: COORDINATOR CHECKLISTS (MASTER ONLY) -->
+    <section id="viewChecklists" class="hidden">
+      <div class="backup-bar">
+        <span style="font-size:12.5px; font-weight:800; color:var(--maroon);">🛠 Master Tools &amp; Backup</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-saffron btn-sm" onclick="copyShareLink()">🔗 Share Public Link</button>
+          <button class="btn btn-sm" onclick="exportJSON()">⬇ JSON Backup</button>
+          <button class="btn btn-sm" onclick="document.getElementById('importFile').click()">⬆ Restore JSON</button>
+          <button class="btn btn-sm" onclick="exportCSV()">📊 Export CSV</button>
+          <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)" />
+        </div>
+      </div>
+
+      <div class="kpi-list" id="checklistKpis"></div>
+
+      <!-- Unified View Toggle: Time Order (Default) vs By Session -->
+      <div class="view-toggle-bar">
+        <button class="view-toggle-btn active" id="btnViewTimeline" onclick="setChecklistViewMode('timeline')">⏱️ වෙලාවේ අනුපිළිවෙලට (Time Order)</button>
+        <button class="view-toggle-btn" id="btnViewSession" onclick="setChecklistViewMode('session')">📂 Session අනුව (By Session)</button>
+      </div>
+
+      <!-- Quick Status Filter -->
+      <div class="status-filter-row" id="statusFilterRow"></div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="checklistPills"></div>
+        <button class="btn btn-primary btn-sm" onclick="openTaskModal()">+ Add Task</button>
+      </div>
+
+      <div id="checklistList"></div>
+    </section>
+
+    <!-- TAB 3: CONTACTS (MASTER ONLY) -->
+    <section id="viewContacts" class="hidden">
+      <div class="toolbar">
+        <input type="text" class="search-input" id="contactSearch" placeholder="🔍 Search name, role, or phone..." oninput="renderContacts()" />
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="missingBtn" onclick="toggleMissing()">⚠️ TBD / Missing Only</button>
+          <button class="btn btn-primary btn-sm" onclick="openContactModal()">+ Add Contact</button>
+        </div>
+      </div>
+
+      <div class="list-stack" id="contactsList"></div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <h2 id="authTitle">Master Coordinator Login</h2>
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
+        Enter the Coordinator email to unlock <strong>Checklists</strong>, <strong>Contacts</strong>, the <strong>Test Time Simulator</strong>, and full Edit/Delete permissions.
+      </p>
+      <div class="form-group">
+        <label>Master Coordinator Email</label>
+        <input type="email" class="form-control" id="authEmailInput" placeholder="shraddhatv@gmail.com" />
+      </div>
+      <div style="font-size:11.5px; color:var(--muted); background:#F5EFE2; padding:7px 10px; border-radius:8px;">
+        Master email: <strong id="masterEmailHint">shraddhatv@gmail.com</strong>
+      </div>
+      <div id="masterSettings" class="hidden" style="margin-top:12px; border-top:1px solid var(--border); padding-top:10px;">
+        <button class="btn btn-danger btn-sm" onclick="switchToViewer()">🔒 Switch to Public Viewer Mode</button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('authModal')">Cancel</button>
+        <button class="btn btn-saffron" id="demoUnlockBtn" onclick="unlockDemo()">Quick Unlock (Demo)</button>
+        <button class="btn btn-primary" id="loginBtn" onclick="attemptLogin()">Unlock Master</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SESSION MODAL -->
+  <div class="modal-backdrop" id="sessionModal">
+    <div class="modal">
+      <h2 id="sessionModalTitle">Add / Edit Agenda Session</h2>
+      <input type="hidden" id="sessionIdInput" />
+      <div class="form-group">
+        <label>Session Title (Sinhala / English)</label>
+        <input type="text" class="form-control" id="sessionTitleInput" />
+      </div>
+      <div class="form-group">
+        <label>Display Time Label</label>
+        <input type="text" class="form-control" id="sessionLabelInput" placeholder="e.g. 2026-12-31 | 4:00 PM – 5:30 PM" />
+      </div>
+      <div class="form-group">
+        <label>Start ISO Timestamp (YYYY-MM-DDTHH:MM:00)</label>
+        <input type="text" class="form-control" id="sessionStartInput" placeholder="2026-12-31T16:00:00" />
+      </div>
+      <div class="form-group">
+        <label>End ISO Timestamp (YYYY-MM-DDTHH:MM:00)</label>
+        <input type="text" class="form-control" id="sessionEndInput" placeholder="2026-12-31T17:30:00" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger hidden" id="deleteSessionBtn" onclick="deleteSession()">Delete</button>
+        <button class="btn" onclick="closeModal('sessionModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveSession()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK MODAL -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal">
+      <h2 id="taskModalTitle">Add / Edit Checklist Task</h2>
+      <input type="hidden" id="taskIdInput" />
+      <div class="form-group">
+        <label>Segment</label>
+        <select class="form-control" id="taskSegInput"></select>
+      </div>
+      <div class="form-group">
+        <label>Time Slot / Checkpoint</label>
+        <input type="text" class="form-control" id="taskTimeInput" placeholder="e.g. 1:00 PM – 3:30 PM" />
+      </div>
+      <div class="form-group">
+        <label>Sort Timestamp (ISO: YYYY-MM-DDTHH:MM:00)</label>
+        <input type="text" class="form-control" id="taskSortIsoInput" placeholder="2026-12-31T13:00:00" />
+      </div>
+      <div class="form-group">
+        <label>Task Title</label>
+        <input type="text" class="form-control" id="taskTitleInput" />
+      </div>
+      <div class="form-group">
+        <label>Assigned Person(s)</label>
+        <select class="form-control" id="taskContactsInput" multiple size="5"></select>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea class="form-control" id="taskNotesInput" rows="2"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger hidden" id="deleteTaskBtn" onclick="deleteTask()">Delete</button>
+        <button class="btn" onclick="closeModal('taskModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveTask()">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-backdrop" id="contactModal">
+    <div class="modal">
+      <h2 id="contactModalTitle">Add / Edit Contact</h2>
+      <input type="hidden" id="contactIdInput" />
+      <div class="form-group">
+        <label>Name (නම)</label>
+        <input type="text" class="form-control" id="contactNameInput" />
+      </div>
+      <div class="form-group">
+        <label>Role / Responsibility</label>
+        <input type="text" class="form-control" id="contactRoleInput" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" class="form-control" id="contactPhoneInput" placeholder="07XXXXXXXX" />
+      </div>
+      <div class="form-group">
+        <label>WhatsApp Number (optional, defaults to Phone)</label>
+        <input type="tel" class="form-control" id="contactWaInput" placeholder="947XXXXXXXX" />
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select class="form-control" id="contactStatusInput">
+          <option value="active">Confirmed / Active</option>
+          <option value="missing">TBD / Needs Contact</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger hidden" id="deleteContactBtn" onclick="deleteContact()">Delete</button>
+        <button class="btn" onclick="closeModal('contactModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveContact()">Save Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'piritha_2026_final_v5';
+
+    const DEFAULT_STATE = {
+      masterEmail: 'shraddhatv@gmail.com',
+      contacts: [
+        { id: 'c_nayana', name: 'නයන මහතා', role: 'Main Coordinator (සම්බන්ධීකරණය)', phone: '0771831192', whatsapp: '94771831192', status: 'active' },
+        { id: 'c_amith', name: 'අමිත් මහතා', role: 'Producer (නිෂ්පාදක)', phone: '0772737494', whatsapp: '94772737494', status: 'active' },
+        { id: 'c_mahesh', name: 'මහේෂ් මහතා', role: 'Assistant Producer (සහකාර නිෂ්පාදක)', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_sisira', name: 'සිසිර මහතා', role: 'Announcer (නිවේදක)', phone: '0710715292', whatsapp: '94710715292', status: 'active' },
+        { id: 'c_ranga', name: 'රංග මහතා', role: 'Punyanumodanawa (පුණ්‍යානුමෝදනාව)', phone: '0717755725', whatsapp: '94717755725', status: 'active' },
+        { id: 'c_upul', name: 'උපුල් මහතා', role: 'Setup & Decorations', phone: '0702779157', whatsapp: '94702779157', status: 'active' },
+        { id: 'c_anil', name: 'අනිල් මහතා', role: 'Under Upul / Pirith Thread Setup', phone: '0769919529', whatsapp: '94769919529', status: 'active' },
+        { id: 'c_prasad', name: 'ප්‍රසාද් මහතා', role: 'VIP Affairs', phone: '0705996032', whatsapp: '94705996032', status: 'active' },
+        { id: 'c_amila', name: 'අමිල මහතා (ලක්විරු කණ්ඩායම)', role: 'Seating & Lamps', phone: '0712328983', whatsapp: '94712328983', status: 'active' },
+        { id: 'c_pathum', name: 'පැතුම් මහතා', role: 'Offerings & Pirikara', phone: '0714736484', whatsapp: '94714736484', status: 'active' },
+        { id: 'c_chamila', name: 'චමිල මහතා', role: 'Video Production', phone: '0702279619', whatsapp: '94702279619', status: 'active' },
+        { id: 'c_sanjeeva', name: 'සංජීව මහතා', role: 'Pirith Water & Thread', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_lakshitha', name: 'ලක්ෂිත මහතා', role: 'Pirikara Preparation', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_sasindu', name: 'සසින්දු මහතා', role: 'Monk Transport / Escort', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_nirodhananda', name: 'කඩුවෙල අසපුව — පින්වත් නිරෝධානන්ද ස්වාමීන් වහන්සේ', role: 'Monastery Guidance', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_dharma_inv', name: 'දැහැත් වට්ටිය පූජා කර ධර්ම දේශනාවට ආරාධනා කිරීම', role: 'Contact TBD', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_director', name: 'Director (පිරිතට ආරාධනා කිරීම - දැහැත් වට්ටිය)', role: 'Contact TBD', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_donor', name: 'Donor (ස්වාමීන් වහන්සේට මල් වට්ටිය පූජා කිරීම)', role: 'Contact TBD', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_gilanpasa', name: 'කඩුවෙල අසපුවේ උපස්ථාන කණ්ඩායම (නම හා අංකය update කරන්න)', role: 'ගිලන්පස සහ ස්වාමීන් වහන්සේලා උපස්ථානය', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_padha', name: 'පාදෝවනය කණ්ඩායම', role: 'Contact TBD', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_kiripidu', name: 'කිරිපිඬු පූජාව සැකසීමේ කණ්ඩායම', role: 'Contact TBD', phone: '', whatsapp: '', status: 'missing' },
+        { id: 'c_dansala', name: 'දන්සල බාර කණ්ඩායම', role: 'Contact TBD', phone: '', whatsapp: '', status: 'missing' }
+      ],
+      // Public Agenda Sessions (NO Buffer Slots)
+      sessions: [
+        {
+          id: 'seg1',
+          timeLabel: '2026-12-31 | 4:00 PM – 5:30 PM',
+          title: 'සිරි ගෞතම ධම්මරාජික මහා සෑ වන්දනාව',
+          startISO: '2026-12-31T16:00:00',
+          endISO: '2026-12-31T17:30:00',
+          duties: [
+            { label: 'වන්දනා කරන ස්ථානය සූදානම් කිරීම (ආසන පැනවීම, මෙට්ට සහ ඩෙකරේෂන්)', contactIds: ['c_upul', 'c_anil'] },
+            { label: 'පූජාව සැකසීම & පාවඩ එලීම', contactIds: ['c_nirodhananda'] },
+            { label: 'VIP පිරිස සූදානම් කරගැනීම', contactIds: ['c_prasad'] },
+            { label: 'සම්බන්ධීකරණය', contactIds: ['c_nayana'] }
+          ]
+        },
+        {
+          id: 'seg2',
+          timeLabel: '2026-12-31 | 6:00 PM – 8:00 PM',
+          title: 'පුණ්‍යනුමෝදනා ධර්ම දේශනාව',
+          startISO: '2026-12-31T18:00:00',
+          endISO: '2026-12-31T20:00:00',
+          duties: [
+            { label: 'ධර්මාසනය, මල් සැරසිලි හා පසුතලය', contactIds: ['c_upul', 'c_anil'] },
+            { label: 'VIP ආසන පැනවීම', contactIds: ['c_amila'] },
+            { label: 'දැහැත් වට්ටිය, මල් වට්ටිය හා පිරිකර', contactIds: ['c_pathum'] },
+            { label: 'පුණ්‍යවර්ජනා වීඩියෝව', contactIds: ['c_chamila'] }
+          ]
+        },
+        {
+          id: 'seg3',
+          timeLabel: '2026-12-31 9:00 PM – 2027-01-01 5:00 AM',
+          title: 'සෙත් පිරිත් සජ්ඣායනය',
+          startISO: '2026-12-31T21:00:00',
+          endISO: '2027-01-01T05:00:00',
+          duties: [
+            { label: 'පිරිත් මණ්ඩපය, කංචුක, ගොක්කොළ හා පහන් පැල', contactIds: ['c_upul', 'c_anil'] },
+            { label: 'අසපුව වටා පිරිත් නූල් ඇදීම', contactIds: ['c_anil'] },
+            { label: 'VIP කටයුතු', contactIds: ['c_prasad'] },
+            { label: 'ගිලන්පස සහ ස්වාමීන් වහන්සේලා උපස්ථානය', contactIds: ['c_gilanpasa'] }
+          ]
+        },
+        {
+          id: 'seg4',
+          timeLabel: '2027-01-01 | 5:00 AM – 6:00 AM',
+          title: 'උදෑසන කිරිපිඬු පූජාව',
+          startISO: '2027-01-01T05:00:00',
+          endISO: '2027-01-01T06:00:00',
+          duties: [
+            { label: 'පාවඩ එලීම & මුතුකුඩ ඇල්ලීම', contactIds: ['c_nirodhananda'] },
+            { label: 'පුණ්‍යානුමෝදනාව', contactIds: ['c_ranga'] }
+          ]
+        },
+        {
+          id: 'seg5',
+          timeLabel: '2027-01-01 | 6:00 AM',
+          title: 'පිරිත් නූල් සහ පිරිත් පැන් බෙදාදීම (හා දන්සල)',
+          startISO: '2027-01-01T06:00:00',
+          endISO: '2027-01-01T07:00:00',
+          duties: [
+            { label: 'පිරිත් නූල් සහ පැන් බෙදාදීම', contactIds: ['c_sanjeeva'] }
+          ]
+        }
+      ],
+      segments: [
+        { id: 'seg1', name: 'Segment 1: සිරි ගෞතම ධම්මරාජික මහා සෑ වන්දනාව (2026-12-31)' },
+        { id: 'seg2', name: 'Segment 2: පුණ්‍යනුමෝදනා ධර්ම දේශනාව (2026-12-31)' },
+        { id: 'seg3', name: 'Segment 3: සෙත් පිරිත් සජ්ඣායනය (2026-12-31 → 2027-01-01)' },
+        { id: 'seg4', name: 'Segment 4: උදෑසන කිරිපිඬු පූජාව & දන්සල (2027-01-01)' }
+      ],
+      tasks: [
+        // Segment 1
+        { id: 't1', segId: 'seg1', sortISO: '2026-12-31T13:00:00', time: '1:00 PM – 3:30 PM', title: 'වන්දනා කරන ස්ථානය සූදානම් කිරීම (ආසන පැනවීම, මෙට්ට සහ ඩෙකරේෂන්)', contactIds: ['c_upul', 'c_anil'], started: false, done: false, notes: '' },
+        { id: 't2', segId: 'seg1', sortISO: '2026-12-31T15:30:00', time: '3:30 PM', title: 'VIP පිරිස සූදානම් කරගැනීම', contactIds: ['c_prasad'], started: false, done: false, notes: '' },
+        { id: 't3', segId: 'seg1', sortISO: '2026-12-31T15:30:00', time: '3:30 PM', title: 'පුණ්‍යානුමෝදනාව සැකසීම', contactIds: ['c_ranga'], started: false, done: false, notes: '' },
+        { id: 't4', segId: 'seg1', sortISO: '2026-12-31T15:30:00', time: '3:30 PM – 4:00 PM', title: 'පූජාව සැකසීම & පාවඩ එලීම', contactIds: ['c_nirodhananda'], started: false, done: false, notes: '' },
+        { id: 't5', segId: 'seg1', sortISO: '2026-12-31T15:45:00', time: '3:45 PM', title: 'පුණ්‍යානුමෝදනාව අමිත් මහතාට ලබා දීම', contactIds: ['c_ranga', 'c_amith'], started: false, done: false, notes: '' },
+        { id: 't6', segId: 'seg1', sortISO: '2026-12-31T15:45:00', time: '3:45 PM', title: 'Production Team (On Location) — නිවේදක: සිසිර | නිෂ්පාදක: අමිත් | සහකාර: මහේෂ්', contactIds: ['c_sisira', 'c_amith', 'c_mahesh'], started: false, done: false, notes: '' },
+
+        // Segment 2
+        { id: 't7', segId: 'seg2', sortISO: '2026-12-31T00:00:00', time: '12:00 AM – 3:30 PM (End 5:30 PM)', title: 'Decorations, ස්ටේජ්, බැක්ග්‍රවුන්ඩ්, ධර්මාසනය & ඉදිරි මේසය (පොත් තැබීමට)', contactIds: ['c_upul', 'c_anil'], started: false, done: false, notes: '' },
+        { id: 't8', segId: 'seg2', sortISO: '2026-12-31T15:30:00', time: '3:30 PM – 5:30 PM', title: 'VIP ආසන පැනවීම', contactIds: ['c_amila'], started: false, done: false, notes: '' },
+        { id: 't9', segId: 'seg2', sortISO: '2026-12-31T17:00:00', time: '5:00 PM – 5:45 PM', title: 'පාවඩ එලීම', contactIds: ['c_nirodhananda'], started: false, done: false, notes: '' },
+        { id: 't10', segId: 'seg2', sortISO: '2026-12-31T17:30:00', time: '5:30 PM', title: 'දැහැත් වට්ටිය, මල් වට්ටිය සහ පිරිකර සැකසීම', contactIds: ['c_pathum'], started: false, done: false, notes: '' },
+        { id: 't11', segId: 'seg2', sortISO: '2026-12-31T17:30:00', time: '5:30 PM', title: 'පුණ්‍යානුමෝදනාව ලැබීම', contactIds: ['c_ranga'], started: false, done: false, notes: '' },
+        { id: 't12', segId: 'seg2', sortISO: '2026-12-31T17:30:00', time: '5:30 PM – 5:55 PM', title: 'මුතුකුඩ ඇල්ලීම (6:00 PM ready)', contactIds: ['c_nirodhananda'], started: false, done: false, notes: '' },
+        { id: 't13', segId: 'seg2', sortISO: '2026-12-31T17:45:00', time: '5:45 PM', title: 'Production Team (On Location) — නිවේදක: සිසිර | නිෂ්පාදක: අමිත් | සහකාර: මහේෂ්', contactIds: ['c_sisira', 'c_amith', 'c_mahesh'], started: false, done: false, notes: '' },
+        { id: 't14', segId: 'seg2', sortISO: '2026-12-31T17:50:00', time: '5:50 PM', title: 'පාදෝවනය (පිරිස එතන සිටීම)', contactIds: ['c_padha'], started: false, done: false, notes: '' },
+        { id: 't15', segId: 'seg2', sortISO: '2026-12-31T17:50:00', time: '5:50 PM', title: 'දැහැත් වට්ටිය පූජා කර දේශනාවට ආරාධනා කිරීම', contactIds: ['c_dharma_inv'], started: false, done: false, notes: '' },
+        { id: 't16', segId: 'seg2', sortISO: '2026-12-31T18:15:00', time: '6:15 PM', title: 'පුණ්‍යානුමෝදනා වීඩියෝව ලැබීම', contactIds: ['c_chamila'], started: false, done: false, notes: '' },
+
+        // Segment 3
+        { id: 't17', segId: 'seg3', sortISO: '2026-12-31T00:00:00', time: '2026-12-31 12:00 AM – 5:30 PM', title: 'පිරිත් මණ්ඩපය, කංචුක, ගොක්කොළ සැරසිලි & පහන් පැල (ඇතුළත සහ පිටත)', contactIds: ['c_upul', 'c_anil'], started: false, done: false, notes: '' },
+        { id: 't18', segId: 'seg3', sortISO: '2026-12-31T10:00:00', time: '2026-12-31 10:00 AM – 3:00 PM', title: 'අසපුව වටා පිරිත් නූල් ඇදීම', contactIds: ['c_anil'], started: false, done: false, notes: '' },
+        { id: 't19', segId: 'seg3', sortISO: '2026-12-31T20:00:00', time: '2026-12-31 8:00 PM', title: 'පිරිත අවසානයේ පුණ්‍යානුමෝදනාව ප්‍රොඩියුසර්ට ලබා දීම', contactIds: ['c_ranga'], started: false, done: false, notes: '' },
+        { id: 't20', segId: 'seg3', sortISO: '2026-12-31T20:40:00', time: '2026-12-31 8:40 PM – 8:50 PM', title: 'VIP අසුන් ගැන්වීම', contactIds: ['c_prasad'], started: false, done: false, notes: '' },
+        { id: 't21', segId: 'seg3', sortISO: '2026-12-31T20:50:00', time: '2026-12-31 8:50 PM – 9:00 PM', title: 'VIP ආසන අඩුපාඩු සැකසීම', contactIds: ['c_amila'], started: false, done: false, notes: '' },
+        { id: 't22', segId: 'seg3', sortISO: '2026-12-31T20:50:00', time: '2026-12-31 8:50 PM', title: 'පිරිතට ආරාධනා කිරීමට දැහැත් වට්ටි සැකසීම', contactIds: ['c_pathum'], started: false, done: false, notes: '' },
+        { id: 't23', segId: 'seg3', sortISO: '2026-12-31T20:50:00', time: '2026-12-31 8:50 PM', title: 'පාදෝවනය (පිරිත ආරම්භයට පෙර මුලටම)', contactIds: ['c_padha'], started: false, done: false, notes: '' },
+        { id: 't24', segId: 'seg3', sortISO: '2026-12-31T20:50:00', time: '2026-12-31 8:50 PM', title: 'ස්වාමීන් වහන්සේට මල් වට්ටිය පූජා කිරීම', contactIds: ['c_donor'], started: false, done: false, notes: '' },
+        { id: 't25', segId: 'seg3', sortISO: '2026-12-31T20:50:00', time: '2026-12-31 8:50 PM', title: 'දැහැත් වට්ටිය පූජා කර පිරිතට ආරාධනා කිරීම', contactIds: ['c_director'], started: false, done: false, notes: '' },
+        { id: 't26', segId: 'seg3', sortISO: '2026-12-31T21:00:00', time: '2026-12-31 9:00 PM', title: 'Production Team (On Location) — නිවේදක: සිසිර | නිෂ්පාදක: අමිත් | සහකාර: මහේෂ්', contactIds: ['c_sisira', 'c_amith', 'c_mahesh'], started: false, done: false, notes: '' },
+        { id: 't27', segId: 'seg3', sortISO: '2026-12-31T21:05:00', time: '2026-12-31 9:00 PM+', title: 'පිරිත අතරතුර ස්වාමීන් වහන්සේලා මාරුවීම / Transport', contactIds: ['c_sasindu'], started: false, done: false, notes: '' },
+        { id: 't28', segId: 'seg3', sortISO: '2026-12-31T21:05:00', time: '2026-12-31 9:00 PM+', title: 'ගිලන්පස සහ ස්වාමීන් වහන්සේලා උපස්ථානය', contactIds: ['c_gilanpasa'], started: false, done: false, notes: '' },
+        { id: 't29', segId: 'seg3', sortISO: '2027-01-01T00:00:00', time: '2027-01-01 12:00 AM', title: 'පිරිත් පැන් සහ පිරිත් නූල් ශාලාවේ සූදානම් කිරීම', contactIds: ['c_sanjeeva'], started: false, done: false, notes: '' },
+        { id: 't30', segId: 'seg3', sortISO: '2027-01-01T00:00:00', time: '2027-01-01 12:00 AM – 3:00 AM', title: 'පිරිත් අවසානයේ පූජා කරන පිරිකර සූදානම් කිරීම', contactIds: ['c_lakshitha'], started: false, done: false, notes: '' },
+
+        // Segment 4
+        { id: 't31', segId: 'seg4', sortISO: '2027-01-01T01:00:00', time: '2027-01-01 1:00 AM – 2:00 AM', title: 'කිරිපිඬු පූජාව සැකසීම ආරම්භ කිරීම', contactIds: ['c_kiripidu'], started: false, done: false, notes: '' },
+        { id: 't32', segId: 'seg4', sortISO: '2027-01-01T04:30:00', time: '2027-01-01 4:30 AM', title: 'පුණ්‍යානුමෝදනාව ප්‍රොඩියුසර්ට ලබා දීම', contactIds: ['c_ranga'], started: false, done: false, notes: '' },
+        { id: 't33', segId: 'seg4', sortISO: '2027-01-01T04:50:00', time: '2027-01-01 4:50 AM', title: 'පාවඩ එලීම සහ මුතුකුඩ ඇල්ලීම ready වීම', contactIds: ['c_nirodhananda'], started: false, done: false, notes: '' },
+        { id: 't34', segId: 'seg4', sortISO: '2027-01-01T05:00:00', time: '2027-01-01 5:00 AM', title: 'දන්සල රෙඩිද කියලා පරීක්ෂා කිරීම', contactIds: ['c_dansala'], started: false, done: false, notes: '' },
+        { id: 't35', segId: 'seg4', sortISO: '2027-01-01T05:00:00', time: '2027-01-01 5:00 AM', title: 'Production Team (On Location) — නිවේදක: සිසිර | නිෂ්පාදක: අමිත් | සහකාර: මහේෂ්', contactIds: ['c_sisira', 'c_amith', 'c_mahesh'], started: false, done: false, notes: '' },
+        { id: 't36', segId: 'seg4', sortISO: '2027-01-01T06:00:00', time: '2027-01-01 6:00 AM', title: 'පිරිත් නූල් සහ පිරිත් පැන් බෙදාදීම', contactIds: ['c_sanjeeva'], started: false, done: false, notes: '' }
+      ]
+    };
+
+    let state = loadState();
+    let isMaster = false;
+    let activeTab = 'agenda';
+    let checklistViewMode = 'timeline'; // DEFAULT: Unified Chronological Timeline
+    let statusFilter = 'all'; // all | pending | started | completed
+    let segFilter = 'all';
+    let missingOnly = false;
+    let simTimeISO = 'live';
+
+    const SESSION_BADGE_MAP = {
+      seg1: { label: '1. මහා සෑ වන්දනාව', cls: 'sess-seg1' },
+      seg2: { label: '2. ධර්ම දේශනාව', cls: 'sess-seg2' },
+      seg3: { label: '3. සෙත් පිරිත', cls: 'sess-seg3' },
+      seg4: { label: '4. කිරිපිඬු පූජාව', cls: 'sess-seg4' }
+    };
+
+    function getTimeWindowGroup(iso) {
+      const t = new Date(iso || '2026-12-31T12:00:00').getTime();
+      if (t < new Date('2026-12-31T13:00:00').getTime()) return { key: 'w1', label: '2026 දෙසැ. 31 • 12:00 AM – 1:00 PM' };
+      if (t < new Date('2026-12-31T15:30:00').getTime()) return { key: 'w2', label: '2026 දෙසැ. 31 • 1:00 PM – 3:30 PM' };
+      if (t < new Date('2026-12-31T17:30:00').getTime()) return { key: 'w3', label: '2026 දෙසැ. 31 • 3:30 PM – 5:30 PM' };
+      if (t < new Date('2026-12-31T20:00:00').getTime()) return { key: 'w4', label: '2026 දෙසැ. 31 • 5:30 PM – 6:15 PM' };
+      if (t < new Date('2027-01-01T00:00:00').getTime()) return { key: 'w5', label: '2026 දෙසැ. 31 • 8:00 PM – 11:59 PM' };
+      if (t < new Date('2027-01-01T04:30:00').getTime()) return { key: 'w6', label: '2027 ජන. 01 • 12:00 AM – 3:00 AM' };
+      return { key: 'w7', label: '2027 ජන. 01 • 4:30 AM – 6:00 AM' };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.sessions && parsed.tasks && parsed.contacts) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function getCurrentDateObj() {
+      return simTimeISO === 'live' ? new Date() : new Date(simTimeISO);
+    }
+
+    function updateClock() {
+      const d = getCurrentDateObj();
+      const dateStr = d.toLocaleDateString('en-CA');
+      const timeStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('liveClockText').textContent = simTimeISO === 'live' ? `${dateStr} • ${timeStr}` : `TEST ${dateStr} • ${timeStr}`;
+    }
+
+    function onSimTimeChange(val) {
+      simTimeISO = val;
+      updateClock();
+      renderAgenda();
+    }
+
+    function getContact(id) {
+      return state.contacts.find(c => c.id === id);
+    }
+
+    function renderCallWaButtons(c) {
+      if (!c) return '';
+      const cleanPhone = (c.phone || '').replace(/\D/g, '');
+      const cleanWa = (c.whatsapp || c.phone || '').replace(/\D/g, '');
+      const waNum = cleanWa.startsWith('0') ? '94' + cleanWa.slice(1) : cleanWa;
+      return `
+        <span class="contact-actions">
+          ${cleanPhone ? `<a class="action-btn btn-call" href="tel:${cleanPhone}">📞 Call</a>` : `<span style="font-size:11px; color:var(--amber);">(No #)</span>`}
+          ${waNum ? `<a class="action-btn btn-wa" href="https://wa.me/${waNum}" target="_blank">💬 WA</a>` : ''}
+        </span>`;
+    }
+
+    function getSessionStatus(s) {
+      const now = getCurrentDateObj().getTime();
+      const start = new Date(s.startISO).getTime();
+      const end = new Date(s.endISO).getTime();
+      if (now >= start && now < end) {
+        const pct = Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100));
+        return { status: 'live', pct };
+      }
+      if (now >= end) return { status: 'done', pct: 100 };
+      return { status: 'upcoming', pct: 0 };
+    }
+
+    function applyMode() {
+      const btn = document.getElementById('modeToggleBtn');
+      const simBar = document.getElementById('simBar');
+      const tCheck = document.getElementById('tabChecklists');
+      const tCont = document.getElementById('tabContacts');
+      const mBtns = document.getElementById('agendaMasterBtns');
+      const hint = document.getElementById('agendaHint');
+
+      if (isMaster) {
+        btn.classList.add('master');
+        btn.innerHTML = '👑 Master Mode';
+        simBar.classList.remove('hidden');
+        tCheck.classList.remove('hidden');
+        tCont.classList.remove('hidden');
+        mBtns.classList.remove('hidden');
+        hint.textContent = 'Master Mode active — full Edit/Delete, Checklists & Contacts enabled.';
+      } else {
+        btn.classList.remove('master');
+        btn.innerHTML = '🔒 Viewer Mode';
+        simBar.classList.add('hidden');
+        tCheck.classList.add('hidden');
+        tCont.classList.add('hidden');
+        mBtns.classList.add('hidden');
+        hint.textContent = 'Read-only public view — shows duties & responsible persons.';
+        if (activeTab !== 'agenda') switchTab('agenda');
+      }
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['agenda', 'checklists', 'contacts'].forEach(t => {
+        document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === tab);
+        document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+      });
+      renderAll();
+    }
+
+    // AUTH
+    function openAuthModal() {
+      document.getElementById('masterEmailHint').textContent = state.masterEmail;
+      document.getElementById('authEmailInput').value = isMaster ? state.masterEmail : '';
+      document.getElementById('masterSettings').classList.toggle('hidden', !isMaster);
+      document.getElementById('demoUnlockBtn').classList.toggle('hidden', isMaster);
+      document.getElementById('loginBtn').classList.toggle('hidden', isMaster);
+      document.getElementById('authTitle').textContent = isMaster ? 'Master Mode Settings' : 'Master Coordinator Login';
+      document.getElementById('authModal').classList.add('open');
+    }
+
+    function attemptLogin() {
+      const email = document.getElementById('authEmailInput').value.trim().toLowerCase();
+      if (email === state.masterEmail.toLowerCase()) {
+        isMaster = true;
+        closeModal('authModal');
+        applyMode();
+        showToast('Master Edit Mode Unlocked!');
+      } else {
+        showToast('Incorrect email.');
+      }
+    }
+
+    function unlockDemo() {
+      isMaster = true;
+      closeModal('authModal');
+      applyMode();
+      showToast('Master Mode Unlocked (Demo)');
+    }
+
+    function switchToViewer() {
+      isMaster = false;
+      closeModal('authModal');
+      applyMode();
+      showToast('Switched to Public Viewer Mode');
+    }
+
+    const PUBLIC_SITE_URL = 'https://chic-phoenix-beca72.netlify.app/?mode=view';
+
+    function copyShareLink() {
+      const shareUrl = 'https://taboffice12-rgb.github.io/piritha2026/?mode=view';
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = shareUrl;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Public Agenda link copied!');
+      } catch (e) {
+        showToast('Link: ' + shareUrl);
+      }
+    }
+
+    function renderAgenda() {
+      const list = document.getElementById('agendaList');
+      if (!list) return;
+      list.innerHTML = '';
+
+      state.sessions.forEach(s => {
+        const { status, pct } = getSessionStatus(s);
+        const card = document.createElement('div');
+        card.className = `session-card ${status}`;
+
+        const statusBadge = status === 'live'
+          ? `<span class="badge badge-live">● LIVE NOW</span>`
+          : status === 'done'
+            ? `<span class="badge badge-done">✓ Completed</span>`
+            : `<span class="badge badge-upcoming">Upcoming</span>`;
+
+        const dutiesHtml = (s.duties || []).map(d => {
+          const owners = (d.contactIds || []).map(cid => {
+            const c = getContact(cid);
+            if (!c) return '';
+            return `<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-top:3px;">
+              <span class="duty-owner">👤 ${c.name}</span>
+              ${renderCallWaButtons(c)}
+            </div>`;
+          }).join('');
+          return `<li class="duty-row"><div class="duty-main"><div class="duty-name">${d.label}</div>${owners}</div></li>`;
+        }).join('');
+
+        const editBtn = isMaster ? `<button class="btn btn-sm" onclick="openSessionModal('${s.id}')">✏️ Edit</button>` : '';
+
+        card.innerHTML = `
+          <div class="session-top">
+            <div>
+              <div class="time-slot-badge">🕒 ${s.timeLabel}</div>
+              <h2 class="session-title">${s.title}</h2>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              ${statusBadge}
+              ${editBtn}
+            </div>
+          </div>
+          ${status === 'live' ? `
+            <div class="progress-track"><div class="progress-fill" style="width:${pct.toFixed(0)}%"></div></div>
+            <div class="progress-label"><span>Session in progress</span><span>${pct.toFixed(0)}%</span></div>
+          ` : ''}
+          ${dutiesHtml ? `<ul class="duty-list">${dutiesHtml}</ul>` : ''}
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // RENDER CHECKLISTS (UNIFIED CHRONOLOGICAL TIMELINE DEFAULT + BY SESSION TOGGLE)
+    function setChecklistViewMode(mode) {
+      checklistViewMode = mode;
+      document.getElementById('btnViewTimeline').classList.toggle('active', mode === 'timeline');
+      document.getElementById('btnViewSession').classList.toggle('active', mode === 'session');
+      renderChecklists();
+    }
+
+    function setStatusFilter(st) {
+      statusFilter = st;
+      renderChecklists();
+    }
+
+    function matchesStatusFilter(t) {
+      const isDone = Boolean(t.done);
+      const isStarted = Boolean(t.started || t.done);
+      if (statusFilter === 'pending') return !isStarted && !isDone;
+      if (statusFilter === 'started') return isStarted && !isDone;
+      if (statusFilter === 'completed') return isDone;
+      return true;
+    }
+
+    function buildTaskRowEl(t, showSessionBadge) {
+      const isStarted = Boolean(t.started || t.done);
+      const isDone = Boolean(t.done);
+      const row = document.createElement('div');
+      row.className = `task-row ${isDone ? 'checked' : (isStarted ? 'started' : '')}`;
+
+      const statusBadge = isDone
+        ? `<span class="badge badge-done">✓ සම්පූර්ණයි / Completed</span>`
+        : isStarted
+          ? `<span class="badge badge-warn">⏳ ආරම්භ කර ඇත / Started</span>`
+          : `<span class="badge badge-pending">Pending</span>`;
+
+      const sb = SESSION_BADGE_MAP[t.segId] || { label: t.segId, cls: 'sess-seg1' };
+      const sessionBadgeHtml = showSessionBadge
+        ? `<span class="sess-badge ${sb.cls}">${sb.label}</span>`
+        : '';
+
+      const personsHtml = (t.contactIds || []).map(cid => {
+        const c = getContact(cid);
+        if (!c) return '';
+        const isMiss = c.status === 'missing' || !c.phone;
+        return `
+          <div class="person-line ${isMiss ? 'missing' : ''}">
+            <span>👤 ${c.name}</span>
+            ${renderCallWaButtons(c)}
+          </div>`;
+      }).join('');
+
+      row.innerHTML = `
+        <div class="task-body">
+          <div class="task-top-line">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+              <div class="task-time-chip">⏰ ${t.time}</div>
+              ${sessionBadgeHtml}
+            </div>
+            ${statusBadge}
+          </div>
+          <div class="task-title">${t.title}</div>
+          <div class="task-check-row">
+            <label class="check-pill ${isStarted ? 'is-started' : ''}">
+              <input type="checkbox" ${isStarted ? 'checked' : ''} onchange="toggleTaskStarted('${t.id}', this.checked)" />
+              <span>වැඩේ ආරම්භ කරා</span>
+            </label>
+            <label class="check-pill ${isDone ? 'is-done' : ''}">
+              <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTaskDone('${t.id}', this.checked)" />
+              <span>අවසාන කරා</span>
+            </label>
+          </div>
+          ${personsHtml}
+          ${t.notes ? `<div style="font-size:11.5px; color:var(--muted); margin-top:4px;">📝 ${t.notes}</div>` : ''}
+        </div>
+        <button class="btn btn-sm" onclick="openTaskModal('${t.id}')">✏️</button>
+      `;
+      return row;
+    }
+
+    function renderChecklists() {
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.done).length;
+      const started = state.tasks.filter(t => t.started || t.done).length;
+      const missing = state.contacts.filter(c => c.status === 'missing' || !c.phone).length;
+      const donePct = total ? Math.round((done / total) * 100) : 0;
+      const startPct = total ? Math.round((started / total) * 100) : 0;
+
+      document.getElementById('checklistKpis').innerHTML = `
+        <div class="kpi-row"><span>Total Checklist Tasks</span><strong style="color:var(--maroon)">${total}</strong></div>
+        <div class="kpi-row"><span>Started (වැඩේ ආරම්භ කරා)</span><strong style="color:var(--amber)">${started} / ${total} (${startPct}%)</strong></div>
+        <div class="kpi-row"><span>Completed (අවසාන කරා)</span><strong style="color:var(--green)">${done} / ${total} (${donePct}%)</strong></div>
+        <div class="kpi-row"><span>Contacts Needing Phone #</span><strong style="color:var(--red)">${missing}</strong></div>
+      `;
+
+      document.getElementById('statusFilterRow').innerHTML = [
+        { id: 'all', label: `All (${total})` },
+        { id: 'pending', label: `Pending (${total - started})` },
+        { id: 'started', label: `Started (${started - done})` },
+        { id: 'completed', label: `Completed (${done})` }
+      ].map(s => `<button class="status-chip ${statusFilter === s.id ? 'active' : ''}" onclick="setStatusFilter('${s.id}')">${s.label}</button>`).join('');
+
+      const pillsEl = document.getElementById('checklistPills');
+      if (checklistViewMode === 'session') {
+        pillsEl.classList.remove('hidden');
+        pillsEl.innerHTML =
+          `<button class="pill-btn ${segFilter === 'all' ? 'active' : ''}" onclick="setSegFilter('all')">All Sessions</button>` +
+          state.segments.map((seg, i) => `
+            <button class="pill-btn ${segFilter === seg.id ? 'active' : ''}" onclick="setSegFilter('${seg.id}')">Segment ${i + 1}</button>
+          `).join('');
+      } else {
+        pillsEl.classList.add('hidden');
+      }
+
+      const list = document.getElementById('checklistList');
+      list.innerHTML = '';
+
+      if (checklistViewMode === 'timeline') {
+        const sortedTasks = state.tasks
+          .filter(matchesStatusFilter)
+          .slice()
+          .sort((a, b) => new Date(a.sortISO || '2026-12-31T12:00:00').getTime() - new Date(b.sortISO || '2026-12-31T12:00:00').getTime());
+
+        if (sortedTasks.length === 0) {
+          list.innerHTML = `<div style="text-align:center; padding:24px; color:var(--muted); font-weight:700;">No tasks match the selected status filter.</div>`;
+          return;
+        }
+
+        const groups = new Map();
+        sortedTasks.forEach(t => {
+          const g = getTimeWindowGroup(t.sortISO);
+          if (!groups.has(g.key)) groups.set(g.key, { label: g.label, items: [] });
+          groups.get(g.key).items.push(t);
+        });
+
+        groups.forEach(grp => {
+          const gDone = grp.items.filter(t => t.done).length;
+          const gStart = grp.items.filter(t => t.started || t.done).length;
+          const hdr = document.createElement('div');
+          hdr.className = 'time-window-header';
+          hdr.innerHTML = `<h3>🕒 ${grp.label}</h3><span class="badge badge-live">Started ${gStart}/${grp.items.length} • Done ${gDone}/${grp.items.length}</span>`;
+          list.appendChild(hdr);
+          grp.items.forEach(t => list.appendChild(buildTaskRowEl(t, true)));
+        });
+      } else {
+        const targetSegs = segFilter === 'all' ? state.segments : state.segments.filter(s => s.id === segFilter);
+
+        targetSegs.forEach(seg => {
+          const segTasks = state.tasks.filter(t => t.segId === seg.id && matchesStatusFilter(t));
+          if (segTasks.length === 0 && statusFilter !== 'all') return;
+          const sDone = segTasks.filter(t => t.done).length;
+          const sStarted = segTasks.filter(t => t.started || t.done).length;
+          const header = document.createElement('div');
+          header.className = 'seg-header';
+          header.innerHTML = `<h3>${seg.name}</h3><span class="badge badge-live">Started ${sStarted}/${segTasks.length} • Done ${sDone}/${segTasks.length}</span>`;
+          list.appendChild(header);
+
+          segTasks.forEach(t => list.appendChild(buildTaskRowEl(t, false)));
+        });
+      }
+    }
+
+    function setSegFilter(f) { segFilter = f; renderChecklists(); }
+
+    function toggleTaskStarted(id, checked) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.started = Boolean(checked);
+      if (!t.started) t.done = false;
+      saveState();
+      renderChecklists();
+    }
+
+    function toggleTaskDone(id, checked) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = Boolean(checked);
+      if (t.done) t.started = true; // Ticking Completed automatically ticks Started
+      saveState();
+      renderChecklists();
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) toggleTaskDone(id, !t.done);
+    }
+
+    // RENDER CONTACTS (VERTICAL LIST VIEW ONLY)
+    function toggleMissing() {
+      missingOnly = !missingOnly;
+      document.getElementById('missingBtn').classList.toggle('btn-saffron', missingOnly);
+      renderContacts();
+    }
+
+    function renderContacts() {
+      const q = (document.getElementById('contactSearch').value || '').toLowerCase();
+      const list = document.getElementById('contactsList');
+      list.innerHTML = '';
+
+      const filtered = state.contacts.filter(c => {
+        if (missingOnly && c.status !== 'missing' && c.phone) return false;
+        return `${c.name} ${c.role} ${c.phone}`.toLowerCase().includes(q);
+      });
+
+      filtered.forEach(c => {
+        const isMiss = c.status === 'missing' || !c.phone;
+        const row = document.createElement('div');
+        row.className = `contact-row ${isMiss ? 'missing' : ''}`;
+        row.innerHTML = `
+          <div style="flex:1; min-width:200px;">
+            <div style="font-weight:800; color:var(--maroon); font-size:14.5px;">${c.name}</div>
+            <div style="font-size:12px; color:var(--muted);">${c.role || ''}</div>
+            <div style="font-size:12.5px; font-weight:700; margin-top:2px;">${c.phone ? `📞 ${c.phone}` : '⚠️ Phone TBD'}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            ${renderCallWaButtons(c)}
+            <button class="btn btn-sm" onclick="openContactModal('${c.id}')">✏️ Edit</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // SESSION CRUD
+    function openSessionModal(id = '') {
+      const s = state.sessions.find(x => x.id === id);
+      document.getElementById('sessionIdInput').value = s ? s.id : '';
+      document.getElementById('sessionTitleInput').value = s ? s.title : '';
+      document.getElementById('sessionLabelInput').value = s ? s.timeLabel : '';
+      document.getElementById('sessionStartInput').value = s ? s.startISO : '2026-12-31T16:00:00';
+      document.getElementById('sessionEndInput').value = s ? s.endISO : '2026-12-31T17:30:00';
+      document.getElementById('deleteSessionBtn').classList.toggle('hidden', !s);
+      document.getElementById('sessionModalTitle').textContent = s ? 'Edit Session' : 'Add Session';
+      document.getElementById('sessionModal').classList.add('open');
+    }
+
+    function saveSession() {
+      const id = document.getElementById('sessionIdInput').value;
+      const existing = state.sessions.find(x => x.id === id);
+      const payload = {
+        id: id || 'seg_' + Date.now(),
+        title: document.getElementById('sessionTitleInput').value.trim(),
+        timeLabel: document.getElementById('sessionLabelInput').value.trim(),
+        startISO: document.getElementById('sessionStartInput').value.trim(),
+        endISO: document.getElementById('sessionEndInput').value.trim(),
+        duties: existing ? existing.duties : []
+      };
+      if (!payload.title) return;
+      if (id) {
+        const idx = state.sessions.findIndex(x => x.id === id);
+        if (idx >= 0) state.sessions[idx] = payload;
+      } else {
+        state.sessions.push(payload);
+      }
+      saveState();
+      closeModal('sessionModal');
+      renderAll();
+      showToast('Session saved!');
+    }
+
+    function deleteSession() {
+      const id = document.getElementById('sessionIdInput').value;
+      state.sessions = state.sessions.filter(x => x.id !== id);
+      saveState();
+      closeModal('sessionModal');
+      renderAll();
+      showToast('Session deleted');
+    }
+
+    // TASK CRUD
+    function openTaskModal(id = '') {
+      const t = state.tasks.find(x => x.id === id);
+      document.getElementById('taskSegInput').innerHTML = state.segments.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      document.getElementById('taskContactsInput').innerHTML = state.contacts.map(c => `<option value="${c.id}" ${t && t.contactIds.includes(c.id) ? 'selected' : ''}>${c.name}</option>`).join('');
+      document.getElementById('taskIdInput').value = t ? t.id : '';
+      if (t) document.getElementById('taskSegInput').value = t.segId;
+      document.getElementById('taskTimeInput').value = t ? t.time : '';
+      document.getElementById('taskSortIsoInput').value = t ? (t.sortISO || '2026-12-31T12:00:00') : '2026-12-31T12:00:00';
+      document.getElementById('taskTitleInput').value = t ? t.title : '';
+      document.getElementById('taskNotesInput').value = t ? (t.notes || '') : '';
+      document.getElementById('deleteTaskBtn').classList.toggle('hidden', !t);
+      document.getElementById('taskModalTitle').textContent = t ? 'Edit Task' : 'Add Task';
+      document.getElementById('taskModal').classList.add('open');
+    }
+
+    function saveTask() {
+      const id = document.getElementById('taskIdInput').value;
+      const existing = state.tasks.find(x => x.id === id);
+      const selected = Array.from(document.getElementById('taskContactsInput').selectedOptions).map(o => o.value);
+      const payload = {
+        id: id || 't_' + Date.now(),
+        segId: document.getElementById('taskSegInput').value,
+        time: document.getElementById('taskTimeInput').value.trim(),
+        sortISO: document.getElementById('taskSortIsoInput').value.trim() || '2026-12-31T12:00:00',
+        title: document.getElementById('taskTitleInput').value.trim(),
+        contactIds: selected,
+        notes: document.getElementById('taskNotesInput').value.trim(),
+        started: existing ? Boolean(existing.started || existing.done) : false,
+        done: existing ? Boolean(existing.done) : false
+      };
+      if (!payload.title) return;
+      if (id) {
+        const idx = state.tasks.findIndex(x => x.id === id);
+        if (idx >= 0) state.tasks[idx] = payload;
+      } else {
+        state.tasks.push(payload);
+      }
+      saveState();
+      closeModal('taskModal');
+      renderAll();
+      showToast('Task saved!');
+    }
+
+    function deleteTask() {
+      const id = document.getElementById('taskIdInput').value;
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState();
+      closeModal('taskModal');
+      renderAll();
+      showToast('Task deleted');
+    }
+
+    // CONTACT CRUD
+    function openContactModal(id = '') {
+      const c = state.contacts.find(x => x.id === id);
+      document.getElementById('contactIdInput').value = c ? c.id : '';
+      document.getElementById('contactNameInput').value = c ? c.name : '';
+      document.getElementById('contactRoleInput').value = c ? (c.role || '') : '';
+      document.getElementById('contactPhoneInput').value = c ? (c.phone || '') : '';
+      document.getElementById('contactWaInput').value = c ? (c.whatsapp || '') : '';
+      document.getElementById('contactStatusInput').value = c ? c.status : 'active';
+      document.getElementById('deleteContactBtn').classList.toggle('hidden', !c);
+      document.getElementById('contactModalTitle').textContent = c ? 'Edit Contact' : 'Add Contact';
+      document.getElementById('contactModal').classList.add('open');
+    }
+
+    function saveContact() {
+      const id = document.getElementById('contactIdInput').value;
+      const phone = document.getElementById('contactPhoneInput').value.trim();
+      const payload = {
+        id: id || 'c_' + Date.now(),
+        name: document.getElementById('contactNameInput').value.trim(),
+        role: document.getElementById('contactRoleInput').value.trim(),
+        phone,
+        whatsapp: document.getElementById('contactWaInput').value.trim(),
+        status: phone ? document.getElementById('contactStatusInput').value : 'missing'
+      };
+      if (!payload.name) return;
+      if (id) {
+        const idx = state.contacts.findIndex(x => x.id === id);
+        if (idx >= 0) state.contacts[idx] = payload;
+      } else {
+        state.contacts.push(payload);
+      }
+      saveState();
+      closeModal('contactModal');
+      renderAll();
+      showToast('Contact updated everywhere!');
+    }
+
+    function deleteContact() {
+      const id = document.getElementById('contactIdInput').value;
+      state.contacts = state.contacts.filter(x => x.id !== id);
+      state.tasks.forEach(t => { t.contactIds = t.contactIds.filter(cid => cid !== id); });
+      saveState();
+      closeModal('contactModal');
+      renderAll();
+      showToast('Contact deleted');
+    }
+
+    // BACKUP / RESTORE / EXPORT
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'piritha-2026-backup.json';
+      a.click();
+      showToast('JSON backup downloaded!');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.sessions && data.tasks && data.contacts) {
+            state = data;
+            saveState();
+            renderAll();
+            showToast('Backup restored!');
+          }
+        } catch (err) {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      const rows = [['Name', 'Role', 'Phone', 'WhatsApp', 'Status']];
+      state.contacts.forEach(c => {
+        rows.push([c.name, c.role, c.phone, c.whatsapp, c.status].map(v => `"${String(v || '').replace(/"/g, '""')}"`));
+      });
+      const blob = new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'piritha-2026-contacts.csv';
+      a.click();
+      showToast('CSV exported!');
+    }
+
+    function renderAll() {
+      renderAgenda();
+      if (isMaster) {
+        renderChecklists();
+        renderContacts();
+      }
+    }
+
+    window.onload = function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'view') isMaster = false;
+      updateClock();
+      applyMode();
+      setInterval(() => {
+        updateClock();
+        if (activeTab === 'agenda') renderAgenda();
+      }, 30000);
+    };
+  </script>
+</body>
+</html>
